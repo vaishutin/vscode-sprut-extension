@@ -1,0 +1,11 @@
+{
+  "id": "mysql",
+  "name": "MySQL",
+  "category": "Database",
+  "icon": "icon.svg",
+  "defaultPort": 3306,
+  "itemActions": [
+    { "id": "refresh" },
+    { "id": "delete" }
+  ]
+}

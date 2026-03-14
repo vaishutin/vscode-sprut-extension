@@ -1,0 +1,11 @@
+{
+  "id": "kafka",
+  "name": "Kafka",
+  "category": "Queue",
+  "icon": "icon.svg",
+  "defaultPort": 9092,
+  "itemActions": [
+    { "id": "refresh" },
+    { "id": "delete" }
+  ]
+}

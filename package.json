@@ -1,0 +1,159 @@
+{
+  "name": "sprut-extension",
+  "displayName": "Sprut Extension",
+  "description": "VS Code extension with Activity Bar icon and Tree View",
+  "version": "0.0.1",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:sprutView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sprut.addConnection",
+        "title": "Add connection",
+        "icon": {
+          "light": "media/add.svg",
+          "dark": "media/add.svg"
+        }
+      },
+      {
+        "command": "sprut.refreshConnection",
+        "title": "Refresh connection",
+        "icon": {
+          "light": "media/refresh.svg",
+          "dark": "media/refresh.svg"
+        }
+      },
+      {
+        "command": "sprut.deleteConnection",
+        "title": "Delete connection",
+        "icon": {
+          "light": "media/trash.svg",
+          "dark": "media/trash.svg"
+        }
+      },
+      {
+        "command": "sprut.openConnectorItem",
+        "title": "Open Connector Item"
+      },
+      {
+        "command": "sprut.connectorActionRefresh",
+        "title": "Refresh",
+        "icon": {
+          "light": "media/refresh.svg",
+          "dark": "media/refresh.svg"
+        }
+      },
+      {
+        "command": "sprut.connectorActionAdd",
+        "title": "Add",
+        "icon": {
+          "light": "media/add.svg",
+          "dark": "media/add.svg"
+        }
+      },
+      {
+        "command": "sprut.connectorActionConsole",
+        "title": "Console",
+        "icon": {
+          "light": "media/console.svg",
+          "dark": "media/console.svg"
+        }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sprutContainer",
+          "title": "Sprut",
+          "icon": "media/sprut.svg"
+        }
+      ]
+    },
+    "views": {
+      "sprutContainer": [
+        {
+          "id": "sprutView",
+          "name": "Sprut Tree"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "sprut.addConnection",
+          "when": "view == sprutView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "sprut.refreshConnection",
+          "when": "view == sprutView && viewItem == sprutConnectionRefreshDelete",
+          "group": "inline@1"
+        },
+        {
+          "command": "sprut.deleteConnection",
+          "when": "view == sprutView && viewItem == sprutConnectionRefreshDelete",
+          "group": "inline@2"
+        },
+        {
+          "command": "sprut.deleteConnection",
+          "when": "view == sprutView && viewItem == sprutConnectionDelete",
+          "group": "inline@2"
+        },
+        {
+          "command": "sprut.connectorActionRefresh",
+          "when": "view == sprutView && viewItem == sprutKeyspace",
+          "group": "inline@1"
+        },
+        {
+          "command": "sprut.connectorActionAdd",
+          "when": "view == sprutView && viewItem == sprutKeyspace",
+          "group": "inline@2"
+        },
+        {
+          "command": "sprut.refreshConnection",
+          "when": "view == sprutView && viewItem == sprutConnectionRefreshDeleteConsole",
+          "group": "inline@1"
+        },
+        {
+          "command": "sprut.connectorActionConsole",
+          "when": "view == sprutView && viewItem == sprutConnectionRefreshDeleteConsole",
+          "group": "inline@2"
+        },
+        {
+          "command": "sprut.deleteConnection",
+          "when": "view == sprutView && viewItem == sprutConnectionRefreshDeleteConsole",
+          "group": "inline@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "echo \"No tests yet\""
+  },
+  "dependencies": {
+    "redis": "^4.6.13",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^5.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "@types/vscode": "^1.85.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.5",
+    "@vscode/test-electron": "^2.4.0"
+  }
+}

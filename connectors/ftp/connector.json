@@ -1,0 +1,11 @@
+{
+  "id": "ftp",
+  "name": "FTP",
+  "category": "Storage",
+  "icon": "icon.svg",
+  "defaultPort": 21,
+  "itemActions": [
+    { "id": "refresh" },
+    { "id": "delete" }
+  ]
+}

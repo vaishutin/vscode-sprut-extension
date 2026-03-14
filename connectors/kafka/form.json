@@ -1,0 +1,14 @@
+{
+  "fields": [
+    { "id": "name", "label": "Name", "type": "text", "placeholder": "Production" },
+    { "id": "host", "label": "Host", "type": "text", "placeholder": "localhost" },
+    { "id": "port", "label": "Port", "type": "number", "placeholder": "0000" },
+    { "id": "username", "label": "Username", "type": "text" },
+    { "id": "password", "label": "Password", "type": "password" }
+  ],
+  "actions": [
+    { "id": "save", "label": "Save", "style": "primary", "onClick": { "type": "save" } },
+    { "id": "test", "label": "Test", "style": "primary", "onClick": { "type": "notify", "message": "Testing Kafka connection (stub)." } },
+    { "id": "close", "label": "Close", "style": "secondary", "onClick": { "type": "close" } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "s3",
+  "name": "S3",
+  "category": "Storage",
+  "icon": "icon.svg",
+  "defaultPort": 443,
+  "itemActions": [
+    { "id": "refresh" },
+    { "id": "delete" }
+  ]
+}

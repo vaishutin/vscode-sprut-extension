@@ -1,0 +1,17 @@
+{
+  "id": "redis",
+  "name": "Redis",
+  "category": "Database",
+  "icon": "icon.svg",
+  "defaultPort": 6379,
+  "itemActions": [
+    { "id": "console" },
+    { "id": "refresh" },
+    { "id": "delete" }
+  ],
+  "actionsHandler": "connector.js",
+  "tree": {
+    "expandable": true,
+    "handler": "connector.js"
+  }
+}
